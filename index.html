@@ -1549,6 +1549,8 @@ function openItemPage(key,v,opts){
   if(opts.gym&&opts.gym.el){const fg=[...opts.gym.el.querySelectorAll('g[filter]')].map(g=>[g,g.getAttribute('filter')]);fg.forEach(([g])=>g.removeAttribute('filter'));opts.gym.el.style.willChange='auto';const pc2=ipClean;ipClean=()=>{fg.forEach(([g,v])=>g.setAttribute('filter',v));opts.gym.el.style.willChange='';if(pc2)pc2();};}
   const alt=pg.querySelector('#ipalt');if(alt)alt.onclick=()=>{ipLayout=ipLayout===1?2:1;openItemPage(key);};
   pg.querySelectorAll('#ipsw button').forEach(b=>b.onclick=()=>openItemPage(key,+b.dataset.v));
+  const ipT0=performance.now();
+  pg.onclick=e=>{if(performance.now()-ipT0<1200||!ipCloseFn)return;if(e.target.closest&&e.target.closest('#cam,#ipx,#ipsw,#ipalt,.zone,button,a'))return;ipCloseFn();};
   document.getElementById('ipx').onclick=()=>{
     if(ipCloseFn){ipCloseFn();return;}
     ipStop();pg.classList.remove('on');stg.classList.remove('itemopen');ipKey=null;};
